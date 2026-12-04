@@ -7,7 +7,7 @@ from wai.logging import LOGGING_WARNING, LOGGING_INFO
 
 from kasperl.api import make_list, compare_values, \
     COMPARISONS_EXT, COMPARISON_EQUAL, COMPARISON_CONTAINS, COMPARISON_MATCHES, COMPARISON_EXT_HELP, \
-    PIPELINE_FORMATS, PIPELINE_FORMAT_CMDLINE, load_pipeline, DataFormatter
+    PIPELINE_FORMATS, PIPELINE_FORMAT_CMDLINE, load_pipeline, DataFormatter, NameSupporter
 from seppl import split_args, Plugin, AnyData, Initializable, MetaDataHandler, init_initializable
 from seppl.io import Writer, BatchWriter, StreamWriter, BatchFilter, MultiFilter
 
@@ -252,9 +252,15 @@ class Tee(BatchFilter, abc.ABC):
                 comp_result = compare_values(v1, self.comparison, v2)
                 comp = v1 + " " + self.comparison + " " + v2 + " = " + str(comp_result)
                 if self.field is not None:
-                    self.logger().info("Field '%s': '%s'" % (self.field, comp))
+                    self.logger().debug("Field '%s': '%s'" % (self.field, comp))
                 else:
-                    self.logger().info("Data formatter: '%s'" % comp)
+                    self.logger().debug("Data formatter: '%s'" % comp)
+                if comp_result:
+                    if isinstance(item, NameSupporter):
+                        self.logger().info("Teeing off: %s" % item.get_name())
+                    else:
+                        self.logger().info("Teeing off")
+                    continue
                 if not comp_result:
                     continue
 
@@ -274,7 +280,7 @@ class Tee(BatchFilter, abc.ABC):
         # output execution time?
         time_end = time()
         if self.log_execution_time:
-            self.logger().info("Execution time: %f" % (time_end - time_start))
+            self.logger().debug("Execution time: %f" % (time_end - time_start))
 
         return data
 

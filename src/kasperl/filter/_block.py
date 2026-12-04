@@ -7,7 +7,8 @@ from wai.logging import LOGGING_WARNING
 from seppl import AnyData, MetaDataHandler, Plugin
 from seppl.io import BatchFilter
 from kasperl.api import make_list, flatten_list, compare_values, \
-    COMPARISONS_EXT, COMPARISON_EQUAL, COMPARISON_CONTAINS, COMPARISON_MATCHES, COMPARISON_EXT_HELP, DataFormatter
+    COMPARISONS_EXT, COMPARISON_EQUAL, COMPARISON_CONTAINS, COMPARISON_MATCHES, COMPARISON_EXT_HELP, DataFormatter, \
+    NameSupporter
 
 
 class Block(BatchFilter):
@@ -157,11 +158,14 @@ class Block(BatchFilter):
                 comp_result = compare_values(v1, self.comparison, v2)
                 comp = v1 + " " + self.comparison + " " + v2 + " = " + str(comp_result)
                 if self.field is not None:
-                    self.logger().info("Field '%s': '%s'" % (self.field, comp))
+                    self.logger().debug("Field '%s': '%s'" % (self.field, comp))
                 else:
-                    self.logger().info("Data formatter: '%s'" % comp)
+                    self.logger().debug("Data formatter: '%s'" % comp)
                 if comp_result:
-                    self.logger().info("Blocked!")
+                    if isinstance(item, NameSupporter):
+                        self.logger().info("Blocked: %s" % item.get_name())
+                    else:
+                        self.logger().info("Blocked!")
                     continue
 
             result.append(item)
