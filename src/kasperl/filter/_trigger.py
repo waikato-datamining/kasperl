@@ -270,7 +270,7 @@ class Trigger(BatchFilter, abc.ABC):
                 if isinstance(item, MetaDataHandler):
                     if item.has_metadata():
                         meta = item.get_metadata()
-                if meta is not None:
+                if (meta is not None) and (self.field in meta):
                     v1 = meta[self.field]
             elif self._data_formatter is not None:
                 v1 = self._data_formatter.format_data(item)
