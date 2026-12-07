@@ -214,7 +214,7 @@ class Tee(BatchFilter, abc.ABC):
             if isinstance(self._writer, Initializable):
                 init_initializable(self._writer, "writer")
 
-        if (self.field is not None) and (self.data_formatter is None):
+        if (self.field is not None) and (self.data_formatter is not None):
             raise Exception("Meta-data field and data-formatter cannot be specified at the same time!")
         if ((self.field is not None) or (self.data_formatter is not None)) and (self.value is None):
             raise Exception("No value provided to compare with!")
