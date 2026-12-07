@@ -17,6 +17,7 @@ Changelog
   the specified data-formatter instead of a meta-data value
 - added generic data-formatters: `df-name`, `df-meta-data`
 - fixed handling of batch writers in the `tee` filter
+- the `split-records` filter can operate in batch mode now as well, which is better suited for splitting small sets
 
 
 0.0.3 (2026-05-05)
