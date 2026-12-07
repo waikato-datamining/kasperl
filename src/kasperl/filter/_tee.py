@@ -1,5 +1,6 @@
 import abc
 import argparse
+import logging
 from time import time
 from typing import List, Dict
 
@@ -250,11 +251,12 @@ class Tee(BatchFilter, abc.ABC):
 
             if v1 is not None:
                 comp_result = compare_values(v1, self.comparison, v2)
-                comp = v1 + " " + self.comparison + " " + v2 + " = " + str(comp_result)
-                if self.field is not None:
-                    self.logger().debug("Field '%s': '%s'" % (self.field, comp))
-                else:
-                    self.logger().debug("Data formatter: '%s'" % comp)
+                if self.logger().isEnabledFor(logging.DEBUG):
+                    comp = str(v1) + " " + self.comparison + " " + str(v2) + " = " + str(comp_result)
+                    if self.field is not None:
+                        self.logger().debug("Field '%s': '%s'" % (self.field, comp))
+                    else:
+                        self.logger().debug("Data formatter: '%s'" % comp)
                 if comp_result:
                     if isinstance(item, NameSupporter):
                         self.logger().info("Teeing off: %s" % item.get_name())

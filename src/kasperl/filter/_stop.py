@@ -159,7 +159,7 @@ class Stop(BatchFilter):
 
             if v1 is not None:
                 comp_result = compare_values(v1, self.comparison, v2)
-                comp = v1 + " " + self.comparison + " " + v2 + " = " + str(comp_result)
+                comp = str(v1) + " " + self.comparison + " " + str(v2) + " = " + str(comp_result)
                 if self.field is not None:
                     msg = "Field '%s': '%s'" % (self.field, comp)
                 else:
