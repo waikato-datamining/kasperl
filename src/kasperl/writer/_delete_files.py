@@ -23,7 +23,7 @@ class DeleteFiles(StreamWriter, InputBasedVariableSupporter):
         :return: the description
         :rtype: str
         """
-        return "Deletes the files associate with the file names it receives. Placeholders in the file names get expanded automatically."
+        return "Deletes the files associate with the file names it receives. Variables in the file names get expanded automatically."
 
     def accepts(self) -> List:
         """
