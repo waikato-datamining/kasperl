@@ -10,8 +10,7 @@ from wai.logging import LOGGING_WARNING
 from kasperl.api import make_list, SplittableStreamWriter
 
 from seppl import AnyData, MetaDataHandler
-from seppl.variables import variable_list, InputBasedVariableSupporter
-
+from seppl.variables import variable_list, InputBasedVariableSupporter, MetaDataBasedVariableSupporter
 
 OUTPUT_FORMAT_TEXT = "text"
 OUTPUT_FORMAT_CSV = "csv"
@@ -28,7 +27,7 @@ OUTPUT_FORMAT_EXTENSIONS = {
 }
 
 
-class MetaDataWriter(SplittableStreamWriter, InputBasedVariableSupporter, abc.ABC):
+class MetaDataWriter(SplittableStreamWriter, InputBasedVariableSupporter, MetaDataBasedVariableSupporter, abc.ABC):
 
     def __init__(self, output_dir: str = None, output_format: str = None,
                  split_names: List[str] = None, split_ratios: List[int] = None, split_group: str = None,
@@ -176,7 +175,7 @@ class MetaDataWriter(SplittableStreamWriter, InputBasedVariableSupporter, abc.AB
                 self.logger().warning("Failed to determine name of item: %s" % str(item))
                 continue
 
-            sub_dir = self.session.expand_variables(self.output_dir)
+            sub_dir = self.session.expand_variables(self.output_dir, metadata=item.get_metadata())
             if self.splitter is not None:
                 split = self.splitter.next(item=name)
                 sub_dir = os.path.join(sub_dir, split)

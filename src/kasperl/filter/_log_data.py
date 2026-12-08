@@ -7,7 +7,7 @@ from wai.logging import LOGGING_WARNING
 
 from seppl import AnyData, MetaDataHandler
 from seppl.io import BatchFilter
-from seppl.variables import InputBasedVariableSupporter, variable_list
+from seppl.variables import InputBasedVariableSupporter, variable_list, MetaDataBasedVariableSupporter
 from kasperl.api import make_list, flatten_list, SourceSupporter, NameSupporter, AnnotationHandler
 
 
@@ -43,7 +43,7 @@ def log_format_help() -> str:
         + "use \\t for tab and \\n for new-line"
 
 
-class LogData(BatchFilter, InputBasedVariableSupporter):
+class LogData(BatchFilter, InputBasedVariableSupporter, MetaDataBasedVariableSupporter):
     """
     Logs information about the data passing through, either storing it in the specified file or outputting it on stdout.
     """
@@ -180,7 +180,10 @@ class LogData(BatchFilter, InputBasedVariableSupporter):
             if self.output_file is None:
                 print(line)
             else:
-                output_file = self.session.expand_variables(self.output_file)
+                if isinstance(item, MetaDataHandler):
+                    output_file = self.session.expand_variables(self.output_file, metadata=item.get_metadata())
+                else:
+                    output_file = self.session.expand_variables(self.output_file)
                 with open(output_file, "a") as fp:
                     fp.write(line)
                     fp.write("\n")

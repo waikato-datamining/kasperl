@@ -6,12 +6,12 @@ from typing import List, Dict
 
 from wai.logging import LOGGING_WARNING
 
-from seppl import AnyData, Plugin
-from seppl.variables import InputBasedVariableSupporter, variable_list
+from seppl import AnyData, Plugin, MetaDataHandler
+from seppl.variables import InputBasedVariableSupporter, variable_list, MetaDataBasedVariableSupporter
 from kasperl.api import make_list, StreamWriter, DataFormatter
 
 
-class TextFileWriter(StreamWriter, InputBasedVariableSupporter, abc.ABC):
+class TextFileWriter(StreamWriter, InputBasedVariableSupporter, MetaDataBasedVariableSupporter, abc.ABC):
 
     def __init__(self, data_formatter: str = None, output_file: str = None, append: bool = None,
                  delete_on_initialize: bool = None, header: str = None,
@@ -133,7 +133,10 @@ class TextFileWriter(StreamWriter, InputBasedVariableSupporter, abc.ABC):
         for item in make_list(data):
             item_str = self._data_formatter.format_data(item)
             item_str = self.session.expand_variables(item_str)
-            output_file = self.session.expand_variables(self.output_file)
+            if isinstance(item, MetaDataHandler):
+                output_file = self.session.expand_variables(self.output_file, metadata=item.get_metadata())
+            else:
+                output_file = self.session.expand_variables(self.output_file)
 
             self.logger().info("Writing to: %s" % output_file)
             if self.logger().isEnabledFor(logging.DEBUG):
