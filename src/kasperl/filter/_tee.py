@@ -262,7 +262,6 @@ class Tee(BatchFilter, abc.ABC):
                         self.logger().info("Teeing off: %s" % item.get_name())
                     else:
                         self.logger().info("Teeing off")
-                    continue
                 if not comp_result:
                     continue
 
