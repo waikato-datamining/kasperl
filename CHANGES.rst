@@ -18,6 +18,8 @@ Changelog
 - added generic data-formatters: `df-name`, `df-meta-data`
 - fixed handling of batch writers in the `tee` filter
 - the `split-records` filter can operate in batch mode now as well, which is better suited for splitting small sets
+- added `data-collector` writer to be used for collecting data programmatically when executing a pipeline,
+  should not be listed by derived frameworks
 
 
 0.0.3 (2026-05-05)
