@@ -52,6 +52,8 @@ functionality. `(mixin)` classes can be added to relevant classes.
 ### Data formatters
 
 * kasperl.api.DataFormatter (superclass)
+* kasperl.dataformatter.MetaDataFormatter
+* kasperl.dataformatter.NameFormatter
 * kasperl.dataformatter.SimpleStringFormatter
 
 ### Readers
@@ -118,6 +120,7 @@ functionality. `(mixin)` classes can be added to relevant classes.
 * kasperl.api.AnnotationsOnlyWriter (mixin)
 * kasperl.api.add_annotations_only_param (function)
 * kasperl.writer.Console (abstract)
+* kasperl.writer.DataCollector (programmatic use only)
 * kasperl.writer.DeleteFiles
 * kasperl.writer.MetaData (abstract)
 * kasperl.writer.SendEmail (abstract)
