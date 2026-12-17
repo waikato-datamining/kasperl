@@ -30,7 +30,7 @@ setup(
     },
     packages=find_namespace_packages(where='src'),
     install_requires=[
-        "seppl>=0.3.1",
+        "seppl>=0.3.2",
         "python-dotenv",
         "watchdog",
         "croniter",

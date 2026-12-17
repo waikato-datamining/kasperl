@@ -20,6 +20,7 @@ Changelog
 - the `split-records` filter can operate in batch mode now as well, which is better suited for splitting small sets
 - added `data-collector` writer to be used for collecting data programmatically when executing a pipeline,
   should not be listed by derived frameworks
+- requiring seppl>=0.3.2 now
 
 
 0.0.3 (2026-05-05)
